@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/dreamfunicular/tggt/hooking"
+	"github.com/dreamfunicular/tggt/tasks"
 )
 
 func incorrectUsage() {
@@ -17,7 +18,13 @@ func main() {
 		return
 	}
 
-	switch os.Args[1] {
+	subcommand := os.Args[1]
+
+	switch subcommand {
+		// case "add":
+		//	tasks.Add()
+		case "list":
+			tasks.List()
 		case "event":
 			hooking.MorningRoutineHook()
 		default:
