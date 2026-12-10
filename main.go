@@ -21,8 +21,8 @@ func main() {
 	subcommand := os.Args[1]
 
 	switch subcommand {
-		// case "add":
-		//	tasks.Add()
+		case "add":
+			tasks.Add()
 		case "list":
 			tasks.List()
 		case "event":
