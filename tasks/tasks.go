@@ -17,6 +17,29 @@ const (
 	Hi Consequence = 2
 )
 
+func parseConsequence(str string) (consequence Consequence) {
+	consequenceMap := map[string]Consequence {
+		"lo": Lo,
+		"md": Md,
+		"hi": Hi,
+	}
+	
+	return consequenceMap[str]
+}
+
+func (c Consequence) String() (str string) {
+	switch c {
+	case Lo:
+		return "Lo"
+	case Md:
+		return "Md"
+	case Hi:
+		return "Hi"
+	default:
+		return "-"
+	}
+}
+
 type Task struct {
 	Name string;
 	Quest string;
@@ -28,6 +51,16 @@ type Task struct {
 
 const todoFile = "/home/anna/Management/todo.md"
 const doneFile = "/home/anna/Management/done.md"
+const fmtString = "Mon 2 Jan 2006 3:04 PM"
+
+
+func clockTime(minutes int) (clockTime string) {
+	return fmt.Sprintf("%02d:%02d", minutes / 60, minutes % 60)
+}
+
+func taskToStr(task Task) (str string) {
+	return fmt.Sprintf("**%s**\t\t%s\t[%s]\t(Due %s)\t<%s/%s>\n", task.Name, task.Quest, task.Consequence, task.DueDate.Format(fmtString), clockTime(task.MinutesElapsed), clockTime(task.MinutesBlocked))
+}
 
 // Output to stdout a list of current top 5 pending tasks
 func List() {
@@ -47,24 +80,6 @@ func List() {
 	fmt.Println(cmd.Stdout)
 }
 
-func clockTime(minutes int) (clockTime string) {
-	return fmt.Sprintf("%d:%s", minutes / 60, minutes % 60)
-}
-
-func taskToStr(task Task) (str string) {
-	return fmt.Sprintf("**%s**\t\t%s [%s] (%t)\t<%s/%s>\n", task.Name, task.Quest, task.Consequence, task.DueDate.Format("unix"), clockTime(task.MinutesElapsed), clockTime(task.MinutesBlocked))
-}
-
-func parseConsequence(str string) (consequence Consequence) {
-	consequenceMap := map[string]Consequence {
-		"lo": Lo,
-		"md": Md,
-		"Hi": Hi,
-	}
-	
-	return consequenceMap[str]
-}
-
 // Adds the task to the bottom of todo.md
 func Add() {
 	if len(os.Args) < 7 {
@@ -75,9 +90,15 @@ func Add() {
 	name := os.Args[2]
 	quest := os.Args[3]
 	consequence := parseConsequence(os.Args[4])
-	dueDate, _ := time.Parse("25 August 1921 4:20 PM", os.Args[5])
 	minutesElapsed := 0
 	minutesBlocked, _ := strconv.Atoi(os.Args[6])
+
+	dueDate, err := time.Parse(fmtString, os.Args[5])
+	if err != nil {
+		fmt.Println(err)
+	}
+
+	fmt.Println(dueDate)
 
 	task := Task {
 		Name: name,
@@ -88,5 +109,5 @@ func Add() {
 		MinutesBlocked: minutesBlocked,
 	}
 
-	fmt.Println(taskToStr(task))
+	fmt.Print(taskToStr(task))
 }
