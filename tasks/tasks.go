@@ -9,6 +9,10 @@ import (
 	"time"
 )
 
+const todoFile = "/home/anna/Management/todo.md"
+const doneFile = "/home/anna/Management/done.md"
+const fmtString = "Mon 2 Jan 2006 3:04 PM"
+
 type Consequence int
 
 const (
@@ -49,17 +53,12 @@ type Task struct {
 	MinutesBlocked int;
 }
 
-const todoFile = "/home/anna/Management/todo.md"
-const doneFile = "/home/anna/Management/done.md"
-const fmtString = "Mon 2 Jan 2006 3:04 PM"
-
+func (task Task) String() (str string) {
+	return fmt.Sprintf("**%s**\t\t\t%s\t[%s]\t(%s)\t<%s/%s>", task.Name, task.Quest, task.Consequence, task.DueDate.Format(fmtString), clockTime(task.MinutesElapsed), clockTime(task.MinutesBlocked))
+}
 
 func clockTime(minutes int) (clockTime string) {
 	return fmt.Sprintf("%02d:%02d", minutes / 60, minutes % 60)
-}
-
-func taskToStr(task Task) (str string) {
-	return fmt.Sprintf("**%s**\t\t%s\t[%s]\t(Due %s)\t<%s/%s>\n", task.Name, task.Quest, task.Consequence, task.DueDate.Format(fmtString), clockTime(task.MinutesElapsed), clockTime(task.MinutesBlocked))
 }
 
 // Output to stdout a list of current top 5 pending tasks
@@ -77,7 +76,7 @@ func List() {
 	}
 	
 	fmt.Println("Tasks -", todoFile)
-	fmt.Println(cmd.Stdout)
+	fmt.Print(cmd.Stdout)
 }
 
 // Adds the task to the bottom of todo.md
@@ -89,16 +88,10 @@ func Add() {
 
 	name := os.Args[2]
 	quest := os.Args[3]
-	consequence := parseConsequence(os.Args[4])
+	consequence := parseConsequence(strings.ToLower(os.Args[4]))
+	dueDate, _ := time.Parse(fmtString, os.Args[5])
 	minutesElapsed := 0
 	minutesBlocked, _ := strconv.Atoi(os.Args[6])
-
-	dueDate, err := time.Parse(fmtString, os.Args[5])
-	if err != nil {
-		fmt.Println(err)
-	}
-
-	fmt.Println(dueDate)
 
 	task := Task {
 		Name: name,
@@ -109,5 +102,21 @@ func Add() {
 		MinutesBlocked: minutesBlocked,
 	}
 
-	fmt.Print(taskToStr(task))
+	cmd := exec.Command("sed", "-i", "3i\\" + task.String(), todoFile)
+
+	var out strings.Builder
+	var errs strings.Builder
+	cmd.Stdout = &out
+	cmd.Stderr = &errs
+	
+	err := cmd.Run()
+	if err != nil {
+		fmt.Println("err:", err)
+		fmt.Print("ERROR \nstdout from command execution: \n", cmd.Stdout)
+		fmt.Print("stderr: \n", cmd.Stderr)
+		os.Exit(0)
+	}
+
+	fmt.Print(cmd.Stdout)
+	fmt.Print(cmd.Stderr)
 }
