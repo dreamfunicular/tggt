@@ -56,7 +56,7 @@ type Task struct {
 }
 
 func (task Task) String() (str string) {
-	return fmt.Sprintf("**%s**\t\t\t%s\t[%s]\t(%s)\t<%s/%s>", task.Name, task.Quest, task.Consequence, task.DueDate.Format(fmtString), clockTime(task.MinutesElapsed), clockTime(task.MinutesBlocked))
+	return fmt.Sprintf("*%s*\t\t\t%s\t[%s]\t(%s)\t<%s/%s>", task.Name, task.Quest, task.Consequence, task.DueDate.Format(fmtString), clockTime(task.MinutesElapsed), clockTime(task.MinutesBlocked))
 }
 
 func clockTime(minutes int) (clockTime string) {
@@ -81,43 +81,92 @@ func List() {
 	fmt.Print(cmd.Stdout)
 }
 
-// Insert the task into the todoJSON the one-indexed position number.
-func insertTaskAtPos(task Task, pos int) {	
+func getTasks() (tasks []Task, err error) {
 	f, err := os.Open(todoJSON)
 	if err != nil {
 		log.Fatal(err)
 	}
 	defer f.Close()
-	// Open into f, stat f, make b, read f into b, unmarshal b into obj
 
 	fileInfo, err := f.Stat()
 	if err != nil {
 		log.Fatal(err)
+		return nil, err
 	}
 	
 	b := make([]byte, fileInfo.Size())
 	_, err = f.Read(b)
 	if err != nil {
 		log.Fatal(err)
+		return nil, err
 	}
 
-	var tasks []Task
 	err = json.Unmarshal(b, &tasks)
 	if err != nil {
 		log.Fatal(err)
+		return nil, err
 	}
-	
-	tasks = append(tasks, task)
 
-	b, err = json.MarshalIndent(tasks, "", "\t")
+	return tasks, nil
+}
+
+func setTasks(tasks []Task) (err error) {
+	b, err := json.MarshalIndent(tasks, "", "\t")
 	if err != nil {
 		log.Fatal(err)
+		return err
 	}
 
 	err = os.WriteFile(todoJSON, b, 0666)
 	if err != nil {
 		log.Fatal(err)
+		return err
 	}
+
+	return nil
+}
+
+// Insert the task into the todoJSON the one-indexed position number.
+func insertTaskAtPos(task Task, pos int) {	
+	tasks, err := getTasks()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	if pos != -1 {
+		fmt.Println("Inserting a task in the middle of the list is not yet supported")
+	}
+
+	tasks = append(tasks, task)
+
+	err = setTasks(tasks)
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+// Updates the todoMD file with formatted outputs of todoJSON
+func refreshMD() (err error) {
+	tasks, err := getTasks()
+
+	if err != nil {
+		log.Fatal(err)
+		return err
+	}
+
+	taskStrings := make([]string, len(tasks))
+	for i := 0; i < len(tasks); i++ {
+		taskStrings[i] = tasks[i].String()
+	}
+
+	b := []byte(strings.Join(taskStrings, "\n"))
+	err = os.WriteFile(todoMD, b, 0666)
+	if err != nil {
+		log.Fatal(err)
+		return err
+	}
+
+	return nil
 }
 
 // Adds a task to todoJSON
@@ -143,5 +192,10 @@ func Add() {
 		MinutesBlocked: minutesBlocked,
 	}
 
-	insertTaskAtPos(task, 1)
+	insertTaskAtPos(task, -1)
+
+	err := refreshMD()
+	if err != nil {
+		log.Fatal(err)
+	}	
 }
