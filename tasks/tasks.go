@@ -1,7 +1,9 @@
 package tasks
 
 import (
+	"encoding/json"
 	"fmt"
+	"log"
 	"os"
 	"os/exec"
 	"strconv"
@@ -9,8 +11,8 @@ import (
 	"time"
 )
 
-const todoFile = "/home/anna/Management/todo.md"
-const doneFile = "/home/anna/Management/done.md"
+const todoMD = "/home/anna/Management/todo.md"
+const todoJSON = "/home/anna/Management/todo.json"
 const fmtString = "Mon 2 Jan 2006 3:04 PM"
 
 type Consequence int
@@ -63,7 +65,7 @@ func clockTime(minutes int) (clockTime string) {
 
 // Output to stdout a list of current top 5 pending tasks
 func List() {
-	cmd := exec.Command("head", "-n", "5", todoFile)
+	cmd := exec.Command("head", "-n", "5", todoMD)
 
 	var out strings.Builder
 	cmd.Stdout = &out
@@ -75,11 +77,50 @@ func List() {
 		os.Exit(0)
 	}
 	
-	fmt.Println("Tasks -", todoFile)
+	fmt.Println("Tasks -", todoMD)
 	fmt.Print(cmd.Stdout)
 }
 
-// Adds the task to the bottom of todo.md
+// Insert the task into the todoJSON the one-indexed position number.
+func insertTaskAtPos(task Task, pos int) {	
+	f, err := os.Open(todoJSON)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f.Close()
+	// Open into f, stat f, make b, read f into b, unmarshal b into obj
+
+	fileInfo, err := f.Stat()
+	if err != nil {
+		log.Fatal(err)
+	}
+	
+	b := make([]byte, fileInfo.Size())
+	_, err = f.Read(b)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	var tasks []Task
+	err = json.Unmarshal(b, &tasks)
+	if err != nil {
+		log.Fatal(err)
+	}
+	
+	tasks = append(tasks, task)
+
+	b, err = json.MarshalIndent(tasks, "", "\t")
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	err = os.WriteFile(todoJSON, b, 0666)
+	if err != nil {
+		log.Fatal(err)
+	}
+}
+
+// Adds a task to todoJSON
 func Add() {
 	if len(os.Args) < 7 {
 		fmt.Println("Improper usage. Use \"tggt add '<name>' '<quest>' '<consequence>' '<due date>' '<minutes blocked>'\"")
@@ -102,21 +143,5 @@ func Add() {
 		MinutesBlocked: minutesBlocked,
 	}
 
-	cmd := exec.Command("sed", "-i", "3i\\" + task.String(), todoFile)
-
-	var out strings.Builder
-	var errs strings.Builder
-	cmd.Stdout = &out
-	cmd.Stderr = &errs
-	
-	err := cmd.Run()
-	if err != nil {
-		fmt.Println("err:", err)
-		fmt.Print("ERROR \nstdout from command execution: \n", cmd.Stdout)
-		fmt.Print("stderr: \n", cmd.Stderr)
-		os.Exit(0)
-	}
-
-	fmt.Print(cmd.Stdout)
-	fmt.Print(cmd.Stderr)
+	insertTaskAtPos(task, 1)
 }
