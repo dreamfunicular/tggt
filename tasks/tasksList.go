@@ -9,7 +9,15 @@ import (
 )
 
 func getTasks() (tasks []Task, err error) {
-	f, err := os.Open(todoJSON)
+	return getTasksFromFile(todoJSON)
+}
+
+func getDone() (tasks []Task, err error) {
+	return getTasksFromFile(doneJSON)
+}
+
+func getTasksFromFile(fileName string) (tasks []Task, err error) {
+	f, err := os.Open(fileName)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -38,13 +46,21 @@ func getTasks() (tasks []Task, err error) {
 }
 
 func setTasks(tasks []Task) (err error) {
+	return setTasksInFile(tasks, todoJSON)
+}
+
+func setDone(tasks []Task) (err error) {
+	return setTasksInFile(tasks, doneJSON)
+}
+
+func setTasksInFile(tasks []Task, fileName string) (err error) {
 	b, err := json.MarshalIndent(tasks, "", "\t")
 	if err != nil {
 		log.Fatal(err)
 		return err
 	}
 
-	err = os.WriteFile(todoJSON, b, 0666)
+	err = os.WriteFile(fileName, b, 0666)
 	if err != nil {
 		log.Fatal(err)
 		return err

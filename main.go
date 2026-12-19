@@ -25,6 +25,12 @@ func main() {
 			tasks.Add()
 		case "list":
 			tasks.List()
+		case "rm":
+			tasks.Rm()
+		case "pick":
+			tasks.Pick()
+		case "done":
+			tasks.Done()
 		case "event":
 			hooking.MorningRoutineHook()
 		default:
