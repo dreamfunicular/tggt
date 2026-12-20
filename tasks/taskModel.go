@@ -5,6 +5,8 @@ import (
 	"time"
 )
 
+const fmtString = "Mon 2 Jan 2006 3:04 PM"
+
 type Consequence int
 
 const (

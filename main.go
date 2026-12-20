@@ -9,13 +9,19 @@ import (
 )
 
 func incorrectUsage() {
-	fmt.Println("Incorrect usage. \nTry 'tggt event', 'tggt add <event>', 'tggt drop <event>', etc.")
+	var rejectedSubcommand string
+	if len(os.Args) < 2 {
+		rejectedSubcommand = ""	
+	} else {
+		rejectedSubcommand = os.Args[1]
+	}
+	fmt.Printf("Incorrect usage. No subcommand found '%s' \nTry 'list', 'add <task description>', 'done', 'pick <task number>', 'rm <task number>', or 'event <event name>'.\n", rejectedSubcommand)
+	os.Exit(0)
 }
 
 func main() {
 	if len(os.Args) < 2 {
 		incorrectUsage()
-		return
 	}
 
 	subcommand := os.Args[1]
@@ -23,17 +29,17 @@ func main() {
 	switch subcommand {
 		case "add":
 			tasks.Add()
-		case "list":
-			tasks.List()
-		case "rm":
-			tasks.Rm()
-		case "pick":
-			tasks.Pick()
-		case "done":
-			tasks.Done()
 		case "event":
 			hooking.MorningRoutineHook()
+		case "done":
+			tasks.Done()
+		case "list":
+			tasks.List()
+		case "pick":
+			tasks.Pick()
+		case "rm":
+			tasks.Rm()
 		default:
-			fmt.Println("Something else")
+			incorrectUsage()
 	}
 }

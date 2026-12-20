@@ -5,8 +5,14 @@ import (
 	"os"
 	"log"
 	"fmt"
+	"slices"
 	"strings"
 )
+
+const todoMD = "/home/anna/Management/todo.md"
+const todoJSON = "/home/anna/Management/todo.json"
+const doneMD = "/home/anna/Management/done.md"
+const doneJSON = "/home/anna/Management/done.json"
 
 func getTasks() (tasks []Task, err error) {
 	return getTasksFromFile(todoJSON)
@@ -86,6 +92,10 @@ func insertTaskAtPos(task Task, pos int) {
 	if err != nil {
 		log.Fatal(err)
 	}
+}
+
+func removeTask(tasks []Task, num int) (tasksOut []Task) {
+	return slices.Delete(tasks, num, num + 1)
 }
 
 func refreshMD() (err error) {
