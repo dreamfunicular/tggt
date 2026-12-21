@@ -19,7 +19,7 @@ func Rm() {
 		log.Fatal(err)
 	}
 
-	tasks, err := getTasks()
+	tasks, err := getQueue()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -33,7 +33,7 @@ func Rm() {
 	
 	tasks = removeTask(tasks, num)
 
-	err = setTasks(tasks)
+	err = setQueue(tasks)
 	if err != nil {
 		log.Fatal(err)
 	}

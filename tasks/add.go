@@ -32,7 +32,7 @@ func Add() {
 		MinutesBlocked: minutesBlocked,
 	}
 
-	insertTaskAtPos(task, -1)
+	insertTaskAtPosInQueue(task, -1)
 
 	err := refreshMD()
 	if err != nil {

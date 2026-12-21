@@ -14,14 +14,17 @@ const todoJSON = "/home/anna/Management/todo.json"
 const doneMD = "/home/anna/Management/done.md"
 const doneJSON = "/home/anna/Management/done.json"
 
-func getTasks() (tasks []Task, err error) {
+// Wraps getTasksFromFile for queue
+func getQueue() (tasks []Task, err error) {
 	return getTasksFromFile(todoJSON)
 }
 
-func getDone() (tasks []Task, err error) {
+// Wraps getTasksFromFile for archive
+func getArchive() (tasks []Task, err error) {
 	return getTasksFromFile(doneJSON)
 }
 
+// Parses the named file into a tasks list
 func getTasksFromFile(fileName string) (tasks []Task, err error) {
 	f, err := os.Open(fileName)
 	if err != nil {
@@ -51,14 +54,17 @@ func getTasksFromFile(fileName string) (tasks []Task, err error) {
 	return tasks, nil
 }
 
-func setTasks(tasks []Task) (err error) {
+// Wraps setTasksInFile for queue
+func setQueue(tasks []Task) (err error) {
 	return setTasksInFile(tasks, todoJSON)
 }
 
-func setDone(tasks []Task) (err error) {
+// Wraps setTasksInFile for queue
+func setArchive(tasks []Task) (err error) {
 	return setTasksInFile(tasks, doneJSON)
 }
 
+// Writes the passed tasks list to the named file
 func setTasksInFile(tasks []Task, fileName string) (err error) {
 	b, err := json.MarshalIndent(tasks, "", "\t")
 	if err != nil {
@@ -76,8 +82,8 @@ func setTasksInFile(tasks []Task, fileName string) (err error) {
 }
 
 // Insert the task into the todoJSON the one-indexed position number.
-func insertTaskAtPos(task Task, pos int) {	
-	tasks, err := getTasks()
+func insertTaskAtPosInQueue(task Task, pos int) {	
+	tasks, err := getQueue()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -88,18 +94,20 @@ func insertTaskAtPos(task Task, pos int) {
 
 	tasks = append(tasks, task)
 	
-	err = setTasks(tasks)
+	err = setQueue(tasks)
 	if err != nil {
 		log.Fatal(err)
 	}
 }
 
+// Remove task num from the queue
 func removeTask(tasks []Task, num int) (tasksOut []Task) {
 	return slices.Delete(tasks, num, num + 1)
 }
 
+// Generate an upaated queue markdown file based on the queue json
 func refreshMD() (err error) {
-	tasks, err := getTasks()
+	tasks, err := getQueue()
 	if err != nil {
 		log.Fatal(err)
 		return err

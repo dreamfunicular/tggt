@@ -19,6 +19,7 @@ timer: The user can trigger hooks with timer expirations and beginnings.
 
 # 0.2.0 User Stories
 tasks: The user can add a task which is a child of an existing task
+tasks: The user can use *tggt add <number>* to insert a task into the queue at any position.
 tasks: The user can use *tggt pick* to promote a task from any position in the queue to any other position in the queue.
 tasks: The user can visualize task relationships.
 
@@ -27,6 +28,7 @@ hooks: The user can use tggt hooks in data-secure environments because hooks can
 config: The user is able to configure important user variables in a config file: timer duration, hook visibility behavior, tmux integration.
 
 # 0.3.0 User stories
+tasks: The user can edit the tasks.md file and have their per-line edits be preserved, barring changes to the corresponding task json.
 sync: The user can sync task information across devices using a server
 
 # 0.4.0 User stories

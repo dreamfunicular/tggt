@@ -9,17 +9,17 @@ import (
 
 // Removes the active task from the task queue, logging it to the done list
 func Done() {
-	tasks, err := getTasks()
+	tasks, err := getQueue()
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	if len(tasks) <= 1 {
+	if len(tasks) < 1 {
 		fmt.Println("No tasks in queue to complete!")
 		os.Exit(0)
 	}
 
-	done, err := getDone()
+	done, err := getArchive()
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -27,7 +27,7 @@ func Done() {
 	doneTask := tasks[0]
 
 	tasks = removeTask(tasks, 0)
-	setTasks(tasks)
+	setQueue(tasks)
 
 	done = append(done, doneTask)
 	setTasksInFile(done, doneJSON)
