@@ -49,7 +49,7 @@ type Task struct {
 }
 
 func (task Task) String() (str string) {
-	return fmt.Sprintf("*%s*\t\t\t%s\t[%s]\t(%s)\t<%s/%s>", task.Name, task.Quest, task.Consequence, task.DueDate.Format(fmtString), clockTime(task.MinutesElapsed), clockTime(task.MinutesBlocked))
+	return fmt.Sprintf("%-32s\t%s\t[%s]\t(%s)\t<%s/%s>", task.Name, task.Quest, task.Consequence, task.DueDate.Format(fmtString), clockTime(task.MinutesElapsed), clockTime(task.MinutesBlocked))
 }
 
 func clockTime(minutes int) (clockTime string) {

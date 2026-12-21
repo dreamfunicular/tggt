@@ -6,8 +6,8 @@ tasks: The user can use *tggt add <task description>* to add a task to the botto
 tasks: The user can use *tggt done* to delete the top task in the queue and add it to the archive. DONE
 tasks: The user can use *tggt rm <number>* to remove a task from the task queue. DONE
 tasks: The user can use *tggt pick <number>* to promote a task from any position in the queue to the active task. DONE
+tasks: The user can use *tggt list* to see a pleasantly formatted version of the tasks in queue. DONE
 tasks: The user can use *tggt add <incomplete task description>* and be met with an interactive UI to describe the task.
-tasks: The user can use *tggt list* to see a pleasantly formatted version of the tasks in queue.
 
 hooks: The user can see the name of the active task in tmux.
 hooks: The user can set hooks to recurringly set tasks automatically.
