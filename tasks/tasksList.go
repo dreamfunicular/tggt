@@ -82,22 +82,13 @@ func setTasksInFile(tasks []Task, fileName string) (err error) {
 }
 
 // Insert the task into the todoJSON the one-indexed position number.
-func insertTaskAtPosInQueue(task Task, pos int) {	
-	tasks, err := getQueue()
-	if err != nil {
-		log.Fatal(err)
-	}
-
+func insertTask(tasks []Task, task Task, pos int) (updated []Task, err error) {	
 	if pos != -1 {
 		fmt.Println("Midfile insertions are not yet supported")
+		return tasks,nil
 	}
 
-	tasks = append(tasks, task)
-	
-	err = setQueue(tasks)
-	if err != nil {
-		log.Fatal(err)
-	}
+	return append(tasks, task), nil
 }
 
 // Remove task num from the queue
