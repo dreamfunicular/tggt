@@ -82,18 +82,22 @@ func setTasksInFile(tasks []Task, fileName string) (err error) {
 }
 
 // Insert the task into the todoJSON the one-indexed position number.
-func insertTask(tasks []Task, task Task, pos int) (updated []Task, err error) {	
-	if pos != -1 {
-		fmt.Println("Midfile insertions are not yet supported")
-		return tasks,nil
+func insertTask(tasks []Task, task Task, idx int) (updated []Task, err error) {	
+	if idx == -1 {
+		idx = len(tasks)
 	}
 
-	return append(tasks, task), nil
+	if idx > len(tasks) {
+		fmt.Printf("Index %d is out of range. Try something in [0, %d] (inclusive).\n", idx, len(tasks))
+		return tasks, nil
+	}
+
+	return slices.Insert(tasks, idx, task), nil
 }
 
-// Remove task num from the queue
-func removeTask(tasks []Task, num int) (tasksOut []Task) {
-	return slices.Delete(tasks, num, num + 1)
+// Remove task idx from the list
+func removeTask(tasks []Task, idx int) (tasksOut []Task) {
+	return slices.Delete(tasks, idx, idx + 1)
 }
 
 // Generate an upaated queue markdown file based on the queue json

@@ -5,8 +5,9 @@ tasks: The user can use *tggt list* to see the top five tasks in the queue. DONE
 tasks: The user can use *tggt add <task description>* to add a task to the bottom of the queue. DONE
 tasks: The user can use *tggt done* to delete the top task in the queue and add it to the archive. DONE
 tasks: The user can use *tggt rm <number>* to remove a task from the task queue. DONE
-tasks: The user can use *tggt pick <number>* to promote a task from any position in the queue to the active task.
+tasks: The user can use *tggt pick <number>* to promote a task from any position in the queue to the active task. DONE
 tasks: The user can use *tggt add <incomplete task description>* and be met with an interactive UI to describe the task.
+tasks: The user can use *tggt list* to see a pleasantly formatted version of the tasks in queue.
 
 hooks: The user can see the name of the active task in tmux.
 hooks: The user can set hooks to recurringly set tasks automatically.
@@ -25,7 +26,7 @@ tasks: The user can visualize task relationships.
 
 hooks: The user can use tggt hooks in data-secure environments because hooks can be blinded from seeing tasks which have or do not have specified tags.
 
-config: The user is able to configure important user variables in a config file: timer duration, hook visibility behavior, tmux integration.
+config: The user is able to configure important user variables in a config file: timer duration, hook visibility behavior, tmux integration, zero vs one indexing, etc.
 
 # 0.3.0 User stories
 tasks: The user can edit the tasks.md file and have their per-line edits be preserved, barring changes to the corresponding task json.
