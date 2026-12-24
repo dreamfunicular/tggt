@@ -1,3 +1,4 @@
+// Package main provides the entrypoint for the program, delegating to one of several command methods based on the passed subcommand
 package main
 
 import (
@@ -11,7 +12,7 @@ import (
 func incorrectUsage() {
 	var rejectedSubcommand string
 	if len(os.Args) < 2 {
-		rejectedSubcommand = ""	
+		rejectedSubcommand = ""
 	} else {
 		rejectedSubcommand = os.Args[1]
 	}
@@ -27,19 +28,19 @@ func main() {
 	subcommand := os.Args[1]
 
 	switch subcommand {
-		case "add":
-			tasks.Add()
-		case "event":
-			hooking.MorningRoutineHook()
-		case "done":
-			tasks.Done()
-		case "list":
-			tasks.List()
-		case "pick":
-			tasks.Pick()
-		case "rm":
-			tasks.Rm()
-		default:
-			incorrectUsage()
+	case "add":
+		tasks.Add()
+	case "event":
+		hooking.MorningRoutineHook()
+	case "done":
+		tasks.Done()
+	case "list":
+		tasks.List()
+	case "pick":
+		tasks.Pick()
+	case "rm":
+		tasks.Rm()
+	default:
+		incorrectUsage()
 	}
 }

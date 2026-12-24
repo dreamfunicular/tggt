@@ -2,9 +2,9 @@ package tasks
 
 import (
 	"encoding/json"
-	"os"
-	"log"
 	"fmt"
+	"log"
+	"os"
 	"slices"
 	"strings"
 )
@@ -37,7 +37,7 @@ func getTasksFromFile(fileName string) (tasks []Task, err error) {
 		log.Fatal(err)
 		return nil, err
 	}
-	
+
 	b := make([]byte, fileInfo.Size())
 	_, err = f.Read(b)
 	if err != nil {
@@ -82,7 +82,7 @@ func setTasksInFile(tasks []Task, fileName string) (err error) {
 }
 
 // Insert the task into the todoJSON the one-indexed position number.
-func insertTask(tasks []Task, task Task, idx int) (updated []Task, err error) {	
+func insertTask(tasks []Task, task Task, idx int) (updated []Task, err error) {
 	if idx == -1 {
 		idx = len(tasks)
 	}
@@ -97,7 +97,7 @@ func insertTask(tasks []Task, task Task, idx int) (updated []Task, err error) {
 
 // Remove task idx from the list
 func removeTask(tasks []Task, idx int) (tasksOut []Task) {
-	return slices.Delete(tasks, idx, idx + 1)
+	return slices.Delete(tasks, idx, idx+1)
 }
 
 // Generate an upaated queue markdown file based on the queue json
@@ -114,6 +114,7 @@ func refreshMD() (err error) {
 	}
 
 	str := strings.Join(taskStrings, "\n")
+	str += "\n"
 
 	err = os.WriteFile(todoMD, []byte(str), 0666)
 	if err != nil {

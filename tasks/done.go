@@ -6,8 +6,7 @@ import (
 	"os"
 )
 
-
-// Removes the active task from the task queue, logging it to the done list
+// Done removes the active task from the task queue, logging it to the done list
 func Done() {
 	tasks, err := getQueue()
 	if err != nil {

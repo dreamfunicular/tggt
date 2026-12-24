@@ -7,14 +7,14 @@ import (
 	"strconv"
 )
 
-// Promotes a idxber identified task in the task queue to the new active task
+// Pick is a user command to promote a idx identified task in the task queue to the new active task
 func Pick() {
 	if len(os.Args) < 3 {
 		fmt.Println("Insufficient arguments")
 		os.Exit(0)
 	}
 
-	idx, err := strconv.Atoi(os.Args[2])	
+	idx, err := strconv.Atoi(os.Args[2])
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -30,7 +30,7 @@ func Pick() {
 	}
 
 	pickedTask := tasks[idx]
-	
+
 	tasks = removeTask(tasks, idx)
 
 	tasks, err = insertTask(tasks, pickedTask, 0)
@@ -49,4 +49,3 @@ func Pick() {
 		log.Fatal(err)
 	}
 }
-
